@@ -1,0 +1,159 @@
+// Bindings and vars marked in software-factory.json are managed by `bun run blocks:sync`.
+// Everything else here is yours: it is kept when blocks are added or removed.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "with-ai-block",
+  "main": "./src/server.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    // Keeps sign-in codes and reset tokens in URLs out of Cloudflare's own logs and traces.
+    "redact_query_string": true,
+    // Samples whole traces, chosen when a request starts. Never set the top-level
+    // head_sampling_rate: it samples logs, and every request must keep its log lines.
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 },
+    "issues": { "enabled": true }
+  },
+  "logpush": true,
+  "upload_source_maps": true,
+  "placement": { "mode": "smart" },
+  // Tells the Worker which version it is: /api/health reports it and PostHog events carry it.
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "env": {
+    "staging": {
+      "version_metadata": { "binding": "CF_VERSION_METADATA" },
+      // An env's block replaces the one above instead of merging, so it is repeated in full.
+      "observability": {
+        "enabled": true,
+        "redact_query_string": true,
+        "traces": { "enabled": true, "head_sampling_rate": 1 },
+        "issues": { "enabled": true }
+      },
+      "vars": {
+        "APP_URL": "http://localhost:3000",
+        "LOG_LEVEL": "Info",
+        "ERROR_REPORTER": "console",
+        "ANALYTICS_PROVIDER": "console",
+        "POSTHOG_HOST": "https://us.i.posthog.com",
+        "TRUSTED_ORIGINS": "",
+        "TURNSTILE_SITE_KEY": "",
+        "EMAIL_FROM": "",
+        "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+        "AI_GATEWAY_ID": ""
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "with-ai-block-db-staging",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "drizzle"
+        }
+      ],
+      "ratelimits": [
+        {
+          "name": "AUTH_LIMITER",
+          "namespace_id": "1661618579",
+          "simple": {
+            "limit": 10,
+            "period": 60
+          }
+        },
+        {
+          "name": "EVENTS_LIMITER",
+          "namespace_id": "276992173",
+          "simple": {
+            "limit": 60,
+            "period": 60
+          }
+        },
+        {
+          "name": "REPORT_LIMITER",
+          "namespace_id": "323962042",
+          "simple": {
+            "limit": 10,
+            "period": 60
+          }
+        },
+        {
+          "name": "AI_LIMITER",
+          "namespace_id": "1477605544",
+          "simple": {
+            "limit": 20,
+            "period": 60
+          }
+        }
+      ],
+      "send_email": [
+        {
+          "name": "EMAIL"
+        }
+      ],
+      "ai": {
+        "binding": "AI"
+      }
+    }
+  },
+  "vars": {
+    "APP_URL": "http://localhost:3000",
+    "LOG_LEVEL": "Info",
+    "ERROR_REPORTER": "console",
+    "ANALYTICS_PROVIDER": "console",
+    "POSTHOG_HOST": "https://us.i.posthog.com",
+    "TRUSTED_ORIGINS": "",
+    "TURNSTILE_SITE_KEY": "",
+    "EMAIL_FROM": "",
+    "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "AI_GATEWAY_ID": ""
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "with-ai-block-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "AUTH_LIMITER",
+      "namespace_id": "524870965",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    },
+    {
+      "name": "EVENTS_LIMITER",
+      "namespace_id": "1362333463",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    },
+    {
+      "name": "REPORT_LIMITER",
+      "namespace_id": "117959264",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    },
+    {
+      "name": "AI_LIMITER",
+      "namespace_id": "1182310222",
+      "simple": {
+        "limit": 20,
+        "period": 60
+      }
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+}

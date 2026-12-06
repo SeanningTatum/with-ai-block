@@ -1,0 +1,27 @@
+{
+  "name": "with-ai-block",
+  "template": "saas-starter",
+  "managed": {
+    "bindings": [
+      "AI",
+      "AI_LIMITER",
+      "AUTH_LIMITER",
+      "DB",
+      "EMAIL",
+      "EVENTS_LIMITER",
+      "REPORT_LIMITER"
+    ],
+    "vars": [
+      "AI_GATEWAY_ID",
+      "AI_MODEL",
+      "ANALYTICS_PROVIDER",
+      "APP_URL",
+      "EMAIL_FROM",
+      "ERROR_REPORTER",
+      "LOG_LEVEL",
+      "POSTHOG_HOST",
+      "TRUSTED_ORIGINS",
+      "TURNSTILE_SITE_KEY"
+    ]
+  }
+}

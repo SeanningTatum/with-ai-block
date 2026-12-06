@@ -1,0 +1,11 @@
+{
+  "source": "claude",
+  "commit": "placeholder",
+  "files": {
+    "agents/machine-reviewer.md": "cfc488d7ae079910ef17a9d595915c2912a2422d50943dcace354e3d679ecd9d",
+    "commands/check.md": "18179e56f8a5b3697a4851d6c43344fec4de06636677dd41a155bc965bdadba6",
+    "commands/foundation.md": "8c5af0a70d0e6198879a06e24945fe83bdf4a864f1675bb248177d564bd4b01f",
+    "settings.json": "22538614bbccc1c5b4442d05697c3a35e423a63d5efb486adce0c7e25ba9046a",
+    "workflows/product-foundation.js": "bf155566f368c6d47b2062fbeda1318a9667d19fda179db839ec6a643032a5e7"
+  }
+}

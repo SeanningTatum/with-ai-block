@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/routes/__root.tsx",
+    "src/gen/*.ts",
+    "src/app/**/*.{ts,tsx}",
+    "src/blocks/{analytics,consent,observability,ui,workflows}/**/*.{ts,tsx}",
+    "src/features/home/**/*.{ts,tsx}",
+    "src/{blocks,features}/*/routes/**/*.{ts,tsx}",
+    "src/{blocks,features}/*/{layer,errors,events,nav,viewer,auth-plugins,workflows,schema}.ts",
+    "src/{blocks,features}/*/e2e/*.spec.ts"
+  ],
+  "project": ["src/**/*.{ts,tsx}"],
+  "ignoreDependencies": ["tailwindcss"]
+}

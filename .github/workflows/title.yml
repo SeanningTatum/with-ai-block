@@ -1,0 +1,38 @@
+# A pull request into staging is squashed, so its title becomes the commit on staging. This holds
+# the title to the rule .husky/commit-msg holds a local commit to. `edited` runs it again when
+# the title changes. .github/rulesets/staging.json requires this job.
+name: title
+on:
+  pull_request:
+    branches: [staging]
+    types: [opened, edited, reopened, synchronize]
+permissions:
+  contents: read
+concurrency:
+  group: title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The base's hook, not the pull request's own: a pull request cannot edit its way past it.
+          ref: ${{ github.event.pull_request.base.sha }}
+          sparse-checkout: .husky
+      - name: The title is a conventional commit
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          # A project made without the commit hooks has no rule to hold the title to.
+          test -f .husky/commit-msg || exit 0
+          # The hook passes the lines git writes itself. A title is written by a person, and
+          # squashing makes it the commit, so here those are refused.
+          case "$TITLE" in
+            "Merge "* | 'Revert "'* | "fixup! "* | "squash! "*)
+              echo "title: \"$TITLE\" is not a conventional commit. Write it as type(scope): subject." >&2
+              exit 1
+              ;;
+          esac
+          printf '%s\n' "$TITLE" > "$RUNNER_TEMP/title"
+          sh .husky/commit-msg "$RUNNER_TEMP/title"
