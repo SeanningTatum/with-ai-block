@@ -31,7 +31,7 @@
         "issues": { "enabled": true }
       },
       "vars": {
-        "APP_URL": "http://localhost:3000",
+        "APP_URL": "https://with-ai-block-staging.royal-snowflake-2464.workers.dev",
         "LOG_LEVEL": "Info",
         "ERROR_REPORTER": "console",
         "ANALYTICS_PROVIDER": "console",
@@ -40,13 +40,13 @@
         "TURNSTILE_SITE_KEY": "",
         "EMAIL_FROM": "",
         "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it",
-        "AI_GATEWAY_ID": ""
+        "AI_GATEWAY_ID": "with-ai-block-staging"
       },
       "d1_databases": [
         {
           "binding": "DB",
           "database_name": "with-ai-block-db-staging",
-          "database_id": "00000000-0000-0000-0000-000000000000",
+          "database_id": "951d1d2b-f71b-43ee-a554-3e33335f623c",
           "migrations_dir": "drizzle"
         }
       ],
@@ -95,7 +95,7 @@
     }
   },
   "vars": {
-    "APP_URL": "http://localhost:3000",
+    "APP_URL": "https://with-ai-block.royal-snowflake-2464.workers.dev",
     "LOG_LEVEL": "Info",
     "ERROR_REPORTER": "console",
     "ANALYTICS_PROVIDER": "console",
@@ -104,13 +104,13 @@
     "TURNSTILE_SITE_KEY": "",
     "EMAIL_FROM": "",
     "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it",
-    "AI_GATEWAY_ID": ""
+    "AI_GATEWAY_ID": "with-ai-block"
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "with-ai-block-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "c8e58887-5899-44d9-9c10-26c2abea5032",
       "migrations_dir": "drizzle"
     }
   ],
