@@ -52,7 +52,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.9",
-    "@cloudflare/vite-plugin": "^1.70.2",
+    "@cloudflare/vite-plugin": "^2.0.1",
     "@libsql/client": "^0.18.0",
     "@playwright/test": "^1.65.1",
     "@seanningtatum/create-software-factory": "file:./.packs/seanningtatum-create-software-factory-0.4.0.tgz",
